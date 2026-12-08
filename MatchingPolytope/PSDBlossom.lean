@@ -80,15 +80,17 @@ theorem cube_eq_self_of_trinary_spectrum {V : Type*} [Fintype V] [DecidableEq V]
   rw [hd]
   exact hA.spectral_theorem.symm
 
-/-- A saturated odd-set on a supported correction forces an exact matrix identity. -/
-theorem saturated_blossom_cube_eq {V : Type*} [Fintype V] [DecidableEq V]
+/-- The full spectral characterization of an odd-set equality, with multiplicities. -/
+open Classical in
+theorem blossom_saturation_iff_spectrum {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (hG : NoTriangle G)
     (A : Matrix V V ℝ) (hA : A.IsHermitian)
     (hPSD : ((1 : Matrix V V ℝ)+A).PosSemidef) (hs : Supported G A)
-    (S : Finset V) (k : ℕ) (hcard : S.card = 2*k+1)
-    (hsat : ∑ e ∈ innerEdges G S, edgeSquare G A hA e = (k : ℝ)) :
-    (A.submatrix (fun i : S => (i : V)) (fun j : S => (j : V)))^3 =
-      A.submatrix (fun i : S => (i : V)) (fun j : S => (j : V)) := by
+    (S : Finset V) (k : ℕ) (hcard : S.card = 2*k+1) :
+    let a := (hA.submatrix (fun i : S => (i : V))).eigenvalues
+    (∑ e ∈ innerEdges G S, edgeSquare G A hA e = (k : ℝ)) ↔
+      (∀ i, a i = -1 ∨ a i = 0 ∨ a i = 1) ∧ positiveCount a = k ∧
+        negativeCount a = k ∧ (∑ i, if a i = 0 then (1:ℕ) else 0) = 1 := by
   classical
   let B : Matrix S S ℝ := A.submatrix Subtype.val Subtype.val
   have hB : B.IsHermitian := hA.submatrix _
@@ -114,14 +116,40 @@ theorem saturated_blossom_cube_eq {V : Type*} [Fintype V] [DecidableEq V]
     exact trace_cube_zero_of_triple_zero B fun i j l => supported_triple_zero G A hs hG i j l
   have hrow (i : S) : (∑ j : S, B i j ^ 2) = ∑ j ∈ S, A (i : V) j ^ 2 :=
     Finset.sum_coe_sort S (fun j : V => A (i : V) j ^ 2)
-  have hsecond : ∑ i, hB.eigenvalues i ^ 2 = 2*(k:ℝ) := by
+  have hsecond : ∑ i, hB.eigenvalues i ^ 2 = 2 * ∑ e ∈ innerEdges G S, edgeSquare G A hA e := by
     rw [← trace_pow_eq_sum_eigenvalues B hB 2, trace_square_eq_entry_square B hB]
     calc
       _ = ∑ i : S, ∑ j ∈ S, A (i : V) j ^ 2 := Finset.sum_congr rfl (fun i _ => hrow i)
       _ = ∑ i ∈ S, ∑ j ∈ S, A i j ^ 2 := Finset.sum_coe_sort S _
-      _ = _ := by rw [double_inner_edges G A hA hs S, hsat]
-  exact cube_eq_self_of_trinary_spectrum B hB
-    (odd_moment_saturation _ k (by simpa only [Fintype.card_coe] using hcard)
-      (eigenvalue_ge_neg_one B hB hP) hfirst hthird hsecond).1
+      _ = _ := double_inner_edges G A hA hs S
+  constructor
+  · intro hsaturate
+    rw [hsaturate] at hsecond
+    exact odd_moment_saturation _ k (by simpa only [Fintype.card_coe] using hcard)
+      (eigenvalue_ge_neg_one B hB hP) hfirst hthird hsecond
+  · rintro ⟨he,hpos,hneg,_⟩
+    have hmass : ∑ i, hB.eigenvalues i ^ 2 =
+        (positiveCount hB.eigenvalues : ℝ) + (negativeCount hB.eigenvalues : ℝ) := by
+      rw [← positiveCount_cast, ← negativeCount_cast, ← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro i _
+      rcases he i with h|h|h <;>
+        change hB.eigenvalues i = _ at h <;> rw [h] <;> norm_num
+    change positiveCount hB.eigenvalues = k at hpos
+    change negativeCount hB.eigenvalues = k at hneg
+    rw [hpos,hneg] at hmass
+    linarith only [hsecond,hmass]
+
+/-- A saturated odd-set on a supported correction forces an exact matrix identity. -/
+theorem saturated_blossom_cube_eq {V : Type*} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hG : NoTriangle G)
+    (A : Matrix V V ℝ) (hA : A.IsHermitian)
+    (hPSD : ((1 : Matrix V V ℝ)+A).PosSemidef) (hs : Supported G A)
+    (S : Finset V) (k : ℕ) (hcard : S.card = 2*k+1)
+    (hsat : ∑ e ∈ innerEdges G S, edgeSquare G A hA e = (k : ℝ)) :
+    (A.submatrix (fun i : S => (i : V)) (fun j : S => (j : V)))^3 =
+      A.submatrix (fun i : S => (i : V)) (fun j : S => (j : V)) := by
+  apply cube_eq_self_of_trinary_spectrum _ (hA.submatrix (fun i : S => (i : V)))
+  exact ((blossom_saturation_iff_spectrum G hG A hA hPSD hs S k hcard).mp hsat).1
 
 end PSDEdmonds

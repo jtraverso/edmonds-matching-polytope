@@ -1,10 +1,11 @@
 module
 
 public import MatchingPolytope.PSDFrobenius
-public import MatchingPolytope.PSDBlossom
+public import MatchingPolytope.PSDBlossomRank
 public import MatchingPolytope.PSDClassification
 public import MatchingPolytope.PSDStarSufficiency
-public import MatchingPolytope.PSDRawPath
+public import MatchingPolytope.PSDStarClassification
+public import MatchingPolytope.PSDDegreeOne
 
 #print axioms PSDEdmonds.square_le_positive_indicator
 #print axioms PSDEdmonds.square_le_negative_indicator
@@ -59,6 +60,7 @@ public import MatchingPolytope.PSDRawPath
 #print axioms PSDEdmonds.negative_slack_zero_iff
 #print axioms PSDEdmonds.moment_square_eq_inertia_iff
 
+-- Structural extensions
 #print axioms PSDEdmonds.odd_moment_saturation
 #print axioms PSDEdmonds.cube_eq_self_of_trinary_spectrum
 #print axioms PSDEdmonds.saturated_blossom_cube_eq
@@ -72,3 +74,10 @@ public import MatchingPolytope.PSDRawPath
 #print axioms PSDEdmonds.psdSquares_eq_of_leaf_endpoint
 #print axioms PSDEdmonds.saturated_row_mulVec
 #print axioms PSDEdmonds.embedded_three_edge_path_obstruction
+
+#print axioms PSDEdmonds.leaf_endpoint_of_psdSquares_eq
+#print axioms PSDEdmonds.psdSquares_eq_iff_leaf_endpoint
+#print axioms PSDEdmonds.blossom_saturation_iff_spectrum
+#print axioms PSDEdmonds.matchingPolytope_eq_unitCube_of_degree_le_one
+#print axioms PSDEdmonds.powerVectors_eq_unitCube_of_degree_le_one
+#print axioms PSDEdmonds.rank_one_add_of_trinary_spectrum
