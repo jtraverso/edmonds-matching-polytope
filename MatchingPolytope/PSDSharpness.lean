@@ -20,6 +20,7 @@ instance : DecidableRel twoLeafStar.Adj :=
   inferInstanceAs (DecidableRel (SimpleGraph.fromRel (fun i j : Fin 3 => i = 0 ∧ j ≠ 0)).Adj)
 
 theorem twoLeafStar_noTriangle : NoTriangle twoLeafStar := by
+  unfold NoTriangle
   decide
 
 theorem twoLeafStar_power_obstruction (r : ℝ) (hlo : 0 < r) (hhi : r < 2) :
