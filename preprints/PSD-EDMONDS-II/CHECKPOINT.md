@@ -33,3 +33,11 @@
 - Compile and audit the candidate triangle obstruction/necessity and weighted optimum transfer, then formalize the real-power consequences if included in the full-formalization scope. The power threshold remains MATH only; the new consequences module remains candidate.
 - Independent mathematical review and bibliographic priority search.
 - Keep Paper I, Edmonds main branch and historical Palomar records unchanged.
+
+## Core certification — 22/22 PASS
+
+Immutable certified source 79bc30742981f888164f8c392877da69547a3a39. CI [48133333882](https://github.com/jtraverso/edmonds-matching-polytope/actions/runs/48133333882) completed successfully (8968 build tasks). All 22 distinct queries printed exactly [propext, Classical.choice, Quot.sound]. The main theorem `PSDEdmonds.psdSquares_convexHull_eq_matchingPolytope` is CERT, including every blossom inequality and the converse matching realization. Exact log retained in [axiom-audit-22.txt](axiom-audit-22.txt). The third CI compiled PSDMatrix; the fourth fixed Sym2 quotient elaboration, G.irrefl, convexHull_min and PSD sum normalization. No placeholders or imported Challenge theorem.
+
+## Full-paper extension — candidate
+
+Expanded audit to 42 queries at 52d4104e5ce93944288ddcf86781240461258caa. Includes the triangle binary witness, iff characterization, attained weighted optimizer, downward closure, real powers, two-leaf-star counterexample and sharp uniform threshold. CI [48134097372](https://github.com/jtraverso/edmonds-matching-polytope/actions/runs/48134097372) started, result OPEN. The core certificate remains valid independently. Paper I and original Edmonds main unchanged; no release or DOI deposit.
