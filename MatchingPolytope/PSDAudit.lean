@@ -1,6 +1,6 @@
 module
 
-public import MatchingPolytope.PSDFrobenius
+public import MatchingPolytope.PSDAdaptiveBound
 public import MatchingPolytope.PSDBlossomRank
 public import MatchingPolytope.PSDClassification
 public import MatchingPolytope.PSDStarSufficiency
@@ -81,3 +81,6 @@ public import MatchingPolytope.PSDDegreeOne
 #print axioms PSDEdmonds.matchingPolytope_eq_unitCube_of_degree_le_one
 #print axioms PSDEdmonds.powerVectors_eq_unitCube_of_degree_le_one
 #print axioms PSDEdmonds.rank_one_add_of_trinary_spectrum
+#print axioms PSDEdmonds.saturated_blossom_shifted_rank
+#print axioms PSDEdmonds.sum_abs_eq_twice_edge_abs
+#print axioms PSDEdmonds.exists_matching_entrywise_bound

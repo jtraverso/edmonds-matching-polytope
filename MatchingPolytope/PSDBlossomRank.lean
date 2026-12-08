@@ -7,7 +7,7 @@ public import MatchingPolytope.PSDBlossom
 @[expose] public section
 
 noncomputable section
-open Matrix Finset Unitary
+open Matrix Finset MatchingPolytope Unitary
 open scoped BigOperators
 
 namespace PSDEdmonds
@@ -46,5 +46,19 @@ theorem rank_one_add_of_trinary_spectrum {V : Type*} [Fintype V] [DecidableEq V]
         rcases he i with h | h | h <;> rw [h] <;> norm_num
       _ = _ := by simp
   omega
+
+/-- On a saturated set of 2k+1 vertices, adding the identity to the supported
+principal correction gives a matrix of rank k+1. -/
+theorem saturated_blossom_shifted_rank {V : Type*} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hG : NoTriangle G)
+    (A : Matrix V V ℝ) (hA : A.IsHermitian)
+    (hPSD : ((1 : Matrix V V ℝ) + A).PosSemidef) (hs : Supported G A)
+    (S : Finset V) (k : ℕ) (hcard : S.card = 2 * k + 1)
+    (hsat : ∑ e ∈ innerEdges G S, edgeSquare G A hA e = (k : ℝ)) :
+    ((1 : Matrix S S ℝ) + A.submatrix (fun i : S => (i : V)) (fun j : S => (j : V))).rank =
+      k + 1 := by
+  have h := (blossom_saturation_iff_spectrum G hG A hA hPSD hs S k hcard).mp hsat
+  exact rank_one_add_of_trinary_spectrum _ (hA.submatrix (fun i : S => (i : V))) k
+    (by simpa only [Fintype.card_coe] using hcard) h.1 h.2.2.1
 
 end PSDEdmonds

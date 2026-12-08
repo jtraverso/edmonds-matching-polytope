@@ -120,7 +120,7 @@ theorem blossom_saturation_iff_spectrum {V : Type*} [Fintype V] [DecidableEq V]
     rw [← trace_pow_eq_sum_eigenvalues B hB 2, trace_square_eq_entry_square B hB]
     calc
       _ = ∑ i : S, ∑ j ∈ S, A (i : V) j ^ 2 := Finset.sum_congr rfl (fun i _ => hrow i)
-      _ = ∑ i ∈ S, ∑ j ∈ S, A i j ^ 2 := Finset.sum_coe_sort S _
+      _ = ∑ i ∈ S, ∑ j ∈ S, A i j ^ 2 := Finset.sum_coe_sort S (fun i : V => ∑ j ∈ S, A i j ^ 2)
       _ = _ := double_inner_edges G A hA hs S
   constructor
   · intro hsaturate

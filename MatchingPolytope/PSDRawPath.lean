@@ -113,10 +113,16 @@ theorem embedded_three_edge_path_obstruction (hG : NoTriangle G) (f : Fin 4 ↪ 
         B i j ^ 2 =
         (1/2 : ℝ)*(if edge i j hij ∈ E then 1 else 0)
         + (1/2 : ℝ)*(if edge i j hij ∈ F then 1 else 0) := by
-      have he := congrFun hx (edge i j hij)
-      rw [show edge i j hij = ⟨s(f i,f j),(SimpleGraph.mem_edgeSet G).2 hij⟩ by rfl,
-        edgeSquare_pair] at he
-      simpa [x,edge,Multi.chi,Pi.smul_apply,smul_eq_mul] using he.symm
+      have he : x (edge i j hij) = A (f i) (f j) ^ 2 := (congrFun hx _).trans
+        (edgeSquare_pair G A hA (f i) (f j) hij)
+      have hchi (s : Finset G.edgeSet) (e : G.edgeSet) :
+          Multi.chi s e = (if e ∈ s then (1 : ℝ) else 0) := by
+        by_cases h : e ∈ s <;> simp [Multi.chi,h]
+      calc
+        _ = x (edge i j hij) := he.symm
+        _ = (1/2 : ℝ) * Multi.chi E (edge i j hij)
+          + (1/2 : ℝ) * Multi.chi F (edge i j hij) := rfl
+        _ = _ := by rw [hchi,hchi]
     have pair (i j k l : Fin 4) (hi : G.Adj (f i) (f j)) (hk : G.Adj (f k) (f l)) :
         edge i j hi = edge k l hk ↔ (i=k ∧ j=l ∨ i=l ∧ j=k) := by
       change (⟨s(f i,f j),_⟩ : G.edgeSet) = ⟨s(f k,f l),_⟩ ↔ _
@@ -146,7 +152,7 @@ theorem embedded_three_edge_path_obstruction (hG : NoTriangle G) (f : Fin 4 ↪ 
       rw [Fin.sum_univ_four]
       norm_num [hab,hbc,hd,h13]
     have hz := congrFun (saturated_row_mulVec B hB hPB hd ht 1 hrow) (3 : Fin 4)
-    change (∑ j, B 3 j * B 1 j) = (Pi.single (1 : Fin 4) (1 : ℝ)) 3 at hz
+    change (∑ j, B 3 j * B 1 j) = (Pi.single (1 : Fin 4) (1 : ℝ) : Fin 4 → ℝ) 3 at hz
     rw [Fin.sum_univ_four] at hz
     have hprod : B 3 2 * B 1 2 = 0 := by simpa [h30,hd,h13] using hz
     rcases mul_eq_zero.mp hprod with hz|hz
