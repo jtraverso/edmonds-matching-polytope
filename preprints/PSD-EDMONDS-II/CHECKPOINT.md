@@ -6,7 +6,7 @@
 - Imported Edmonds proof: 6198b8314ac88a5638120fcf15d5b58c024caaab, MatchingPolytope.edmonds_matching_polytope.
 - Toolchain: Lean v4.35.0-rc3; Mathlib c55e6e786f49471c72fbddbec5415808896aec1e. No cross-toolchain imports of Paper I.
 - First formal candidate: 5404186e98df47e2ec5eeeb9a77eb3b85ede4003. [CI run 48128850993](https://github.com/jtraverso/edmonds-matching-polytope/actions/runs/48128850993): PSDMoments and imported Edmonds Matching compiled, PSDMatrix failed on API/coercion elaboration; no new axiom audit was reached.
-- Matrix repair: 99fec83237a47fa9a02603b520ad0743fc53ba99; [CI run 48129705332](https://github.com/jtraverso/edmonds-matching-polytope/actions/runs/48129705332) started. Fixes spectral API, explicit finite trace sums and subtype coercions; no mathematical statement changed. Full certification OPEN.
+- Matrix repair: 99fec83237a47fa9a02603b520ad0743fc53ba99; [CI run 48129705332](https://github.com/jtraverso/edmonds-matching-polytope/actions/runs/48129705332) started. Fixes spectral API, explicit finite trace sums and subtype coercions; no mathematical statement changed. Second CI completed with two remaining PSDMatrix elaboration errors (spectral nonnegativity as set membership, nested subtype sums). The first/third moment module and imported Edmonds theorem built. Both remaining reported errors are addressed at ee4091ef4e03fe64e4a71a4c38e6a04c3da8ebc8; full certification OPEN.
 - Mathematical manuscript: [manuscript-en.md](manuscript-en.md), Draft 0.1. No release, DOI deposit, Palomar submission or publication.
 
 ## MATH — closed arguments, pending independent review
@@ -23,12 +23,13 @@
 - MatchingPolytope/PSDMoments.lean: two scalar polynomial certificates, finite moment bound.
 - MatchingPolytope/PSDMatrix.lean: spectral trace powers, eigenvalue lower bound, trace moments, local degree, principal submatrix bound.
 - MatchingPolytope/PSDEdmonds.lean: graph support, edge-square map, row and internal-edge counting via the existing Multi.sum_degree, genuine matching polytope membership, matching realization and convex hull identity.
+- MatchingPolytope/PSDConsequences.lean: candidate proof of triangle obstruction and equivalence, and weighted optimum transfer. Added separately at abd15fe5dba2b6c9e568f62feaa4914867e2b23c; not yet part of the core audit target.
 - MatchingPolytope/PSDAudit.lean: 22 explicit #print axioms queries. CI rejects any axiom beyond propext, Classical.choice, Quot.sound, and missing declarations.
 - .github/workflows/psd-edmonds.yml: targeted build and audit; no build on Paper I.
 
 ## OPEN — certification gates
 
 - Obtain actual Lean build and exact audit output; fix any elaboration errors and repeat targeted CI. No new declaration may be marked CERT until this succeeds.
-- Formalize triangle obstruction/necessity and the weighted/power consequences if included in the full-formalization scope. They are currently mathematical proofs in the manuscript, not independently audited declarations.
+- Compile and audit the candidate triangle obstruction/necessity and weighted optimum transfer, then formalize the real-power consequences if included in the full-formalization scope. The power threshold remains MATH only; the new consequences module remains candidate.
 - Independent mathematical review and bibliographic priority search.
 - Keep Paper I, Edmonds main branch and historical Palomar records unchanged.
