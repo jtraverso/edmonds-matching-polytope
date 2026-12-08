@@ -18,7 +18,7 @@ theorem trace_pow_eq_sum_eigenvalues (A : Matrix V V ℝ) (hA : A.IsHermitian)
     (k : ℕ) : (A^k).trace = ∑ i, hA.eigenvalues i ^ k := by
   classical
   conv_lhs => rw [hA.spectral_theorem, ← map_pow, Matrix.diagonal_pow,
-    Matrix.conjStarAlgAut_apply, Matrix.trace_mul_cycle, Unitary.coe_star_mul_self,
+    conjStarAlgAut_apply, Matrix.trace_mul_cycle, Unitary.coe_star_mul_self,
     one_mul, Matrix.trace_diagonal]
   simp
 
@@ -26,6 +26,7 @@ theorem eigenvalue_ge_neg_one (A : Matrix V V ℝ) (hA : A.IsHermitian)
     (hPSD : ((1 : Matrix V V ℝ)+A).PosSemidef) (i : V) :
     -1 ≤ hA.eigenvalues i := by
   classical
+  letI : Nonempty V := ⟨i⟩
   have hn : (spectrum ℝ A).Nonempty := ⟨_, hA.eigenvalues_mem_spectrum_real i⟩
   have hs : spectrum ℝ ((1:ℝ) • (1 : Matrix V V ℝ) - (-1:ℝ) • A) =
       ({(1:ℝ)} : Set ℝ) - (-1:ℝ) • Set.range hA.eigenvalues := by
@@ -38,7 +39,7 @@ theorem eigenvalue_ge_neg_one (A : Matrix V V ℝ) (hA : A.IsHermitian)
       Set.mem_smul_set.mpr ⟨hA.eigenvalues i,⟨i,rfl⟩,rfl⟩,rfl⟩
   have hp : ((1:ℝ) • (1 : Matrix V V ℝ)-(-1:ℝ) • A).PosSemidef := by
     simpa [neg_smul,sub_neg_eq_add] using hPSD
-  have he := (Matrix.posSemidef_iff_isHermitian_and_spectrum_nonneg.mp hp).2 _ hm
+  have he := (Matrix.posSemidef_iff_isHermitian_and_spectrum_nonneg.mp hp).2 hm
   linarith
 
 theorem trace_square_bound (A : Matrix V V ℝ) (hA : A.IsHermitian)
@@ -46,8 +47,9 @@ theorem trace_square_bound (A : Matrix V V ℝ) (hA : A.IsHermitian)
     (h1 : A.trace = 0) (h3 : (A^3).trace = 0) :
     (A^2).trace ≤ 2*((Fintype.card V / 2 : ℕ):ℝ) := by
   have hfirst : ∑ i, hA.eigenvalues i = 0 := by
-    rw [← hA.trace_eq_sum_eigenvalues]
-    exact h1
+    have he : A.trace = ∑ i, hA.eigenvalues i := by
+      simpa only [pow_one] using trace_pow_eq_sum_eigenvalues A hA 1
+    exact he.symm.trans h1
   have hthird : ∑ i, hA.eigenvalues i ^ 3 = 0 := by
     rw [← trace_pow_eq_sum_eigenvalues A hA 3]
     exact h3
@@ -60,7 +62,8 @@ theorem trace_cube_zero_of_triple_zero (A : Matrix V V ℝ)
   unfold Matrix.trace
   apply Finset.sum_eq_zero
   intro i _
-  simp only [Matrix.mul_apply, Finset.sum_mul]
+  change (∑ k, (∑ j, A i j * A j k) * A k i) = 0
+  simp only [Finset.sum_mul]
   apply Finset.sum_eq_zero
   intro k _
   apply Finset.sum_eq_zero
@@ -73,7 +76,7 @@ theorem trace_square_eq_entry_square (A : Matrix V V ℝ) (hA : A.IsHermitian) :
   unfold Matrix.trace
   apply Finset.sum_congr rfl
   intro i _
-  simp only [Matrix.mul_apply]
+  change (∑ j, A i j * A j i) = ∑ j, A i j ^ 2
   apply Finset.sum_congr rfl
   intro j _
   have hs : A j i = A i j := by simpa using hA.apply i j
@@ -102,7 +105,9 @@ theorem row_square_bound (A : Matrix V V ℝ) (hA : A.IsHermitian)
     funext j
     simp [e,u,Matrix.mulVec_single_one,hs j i]
   have hcross : e ⬝ᵥ (A *ᵥ u) = u ⬝ᵥ u := by
-    simp [e,u,Matrix.mulVec,dotProduct]
+    change Pi.single i (1:ℝ) ⬝ᵥ (A *ᵥ u) = u ⬝ᵥ u
+    rw [single_dotProduct,one_mul]
+    rfl
   have hue : u ⬝ᵥ e = 0 := by simp [e,u,hd]
   have hee : e ⬝ᵥ e = 1 := by simp [e]
   have hquad : u ⬝ᵥ (A *ᵥ u) = 0 := by
@@ -133,10 +138,20 @@ theorem principal_entry_square_bound (A : Matrix V V ℝ) (hA : A.IsHermitian)
   have hI : ((1 : Matrix V V ℝ)+A).submatrix
       (Subtype.val : S → V) Subtype.val = (1 : Matrix S S ℝ)+B := by
     ext i j
-    simp [Matrix.submatrix,Matrix.one_apply,B,Subtype.ext_iff]
+    change (1 : Matrix V V ℝ) (↑i) (↑j) + A (↑i) (↑j) =
+      (1 : Matrix S S ℝ) i j + A (↑i) (↑j)
+    by_cases hij : i = j
+    · subst j
+      simp
+    · have hne : (↑i : V) ≠ ↑j := fun h => hij (Subtype.ext h)
+      simp [Matrix.one_apply,hij,hne]
   have hP := hPSD.submatrix (Subtype.val : S → V)
   rw [hI] at hP
   have h := entry_square_bound B hB hP (fun i => hd i) (fun i j k => ht i j k)
-  simpa [B,Matrix.submatrix,Fintype.card_coe,Finset.sum_coe_sort] using h
+  change (∑ i : S, ∑ j : S, A i j ^ 2) ≤
+    2*((Fintype.card S / 2 : ℕ):ℝ) at h
+  rw [Fintype.card_coe] at h
+  simp_rw [Finset.sum_coe_sort] at h
+  exact h
 
 end PSDEdmonds
