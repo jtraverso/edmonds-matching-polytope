@@ -1,6 +1,6 @@
 module
 
-public import MatchingPolytope.PSDEdmonds
+public import MatchingPolytope.PSDSharpness
 
 #print axioms PSDEdmonds.square_le_positive_indicator
 #print axioms PSDEdmonds.square_le_negative_indicator
@@ -24,3 +24,23 @@ public import MatchingPolytope.PSDEdmonds
 #print axioms PSDEdmonds.psd_one_add_of_row_sum_le_one
 #print axioms PSDEdmonds.matchingVectors_subset_psdSquares
 #print axioms PSDEdmonds.psdSquares_convexHull_eq_matchingPolytope
+#print axioms PSDEdmonds.triangle_binary_witness
+#print axioms PSDEdmonds.triangle_obstruction
+#print axioms PSDEdmonds.psdSquares_convexHull_eq_iff
+#print axioms PSDEdmonds.weightValue_smul_add
+#print axioms PSDEdmonds.matching_optimizer_is_psd_optimizer
+#print axioms PSDEdmonds.matchingVectors_finite
+#print axioms PSDEdmonds.exists_common_weighted_optimizer
+#print axioms PSDEdmonds.matchingPolytope_downward
+#print axioms PSDEdmonds.matchingPolytope_coordinate_le_one
+#print axioms PSDEdmonds.matchingVectors_binary
+#print axioms PSDEdmonds.square_rpow_eq_abs_rpow
+#print axioms PSDEdmonds.binary_fixed_by_power
+#print axioms PSDEdmonds.matchingVectors_subset_powerVectors
+#print axioms PSDEdmonds.powerVectors_subset_matchingPolytope
+#print axioms PSDEdmonds.power_convexHull_eq_matchingPolytope
+#print axioms PSDEdmonds.power_convexHull_eq_iff
+#print axioms PSDEdmonds.half_power_mass_gt_one
+#print axioms PSDEdmonds.twoLeafStar_noTriangle
+#print axioms PSDEdmonds.twoLeafStar_power_obstruction
+#print axioms PSDEdmonds.power_threshold_uniform
