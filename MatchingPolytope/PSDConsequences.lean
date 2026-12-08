@@ -16,9 +16,10 @@ namespace PSDEdmonds
 variable {V : Type*} [Fintype V] [DecidableEq V]
 variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
-theorem triangle_obstruction (a b c : V) (hab : G.Adj a b)
+theorem triangle_binary_witness (a b c : V) (hab : G.Adj a b)
     (hbc : G.Adj b c) (hca : G.Adj c a) :
-    convexHull ℝ (psdSquareVectors G) ≠ matchingPolytope G := by
+    ∃ x ∈ psdSquareVectors G, (∀ e, x e = 0 ∨ x e = 1) ∧
+      x ∉ matchingPolytope G := by
   classical
   let u : V → ℝ := fun i => if i=a ∨ i=b ∨ i=c then 1 else 0
   let A : Matrix V V ℝ := Matrix.of fun i j =>
@@ -67,14 +68,31 @@ theorem triangle_obstruction (a b c : V) (hab : G.Adj a b)
       2 = ∑ j ∈ ({b,c}:Finset V), A a j ^ 2 := by simp [hbc.ne,hab1,hac1]
       _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
         (fun j _ _ => sq_nonneg (A a j))
-  intro h
-  have hx : edgeSquare G A hA ∈ psdSquareVectors G := ⟨A,hA,hp,hs,rfl⟩
-  have hh := subset_convexHull ℝ (psdSquareVectors G) hx
-  rw [h] at hh
-  have hrow : ∑ j, A a j ^ 2 ≤ 1 := by
-    rw [row_eq_cut G A hA hs a]
-    exact hh.2.1 a
-  linarith only [hmass,hrow]
+  refine ⟨edgeSquare G A hA,⟨A,hA,hp,hs,rfl⟩,?_,?_⟩
+  · intro e
+    obtain ⟨i,j,hij⟩ := Multi.exists_pair (e : Sym2 V)
+    have he := e.2
+    rw [hij] at he
+    have heq : e = ⟨s(i,j),he⟩ := Subtype.ext hij
+    rw [heq,edgeSquare_pair G A hA i j ((SimpleGraph.mem_edgeSet G).1 he)]
+    by_cases h : i=j
+    · simp [A,h]
+    · by_cases hi : i=a ∨ i=b ∨ i=c <;>
+        by_cases hj : j=a ∨ j=b ∨ j=c <;> simp [A,u,h,hi,hj]
+  · intro hh
+    have hrow : ∑ j, A a j ^ 2 ≤ 1 := by
+      rw [row_eq_cut G A hA hs a]
+      exact hh.2.1 a
+    linarith only [hmass,hrow]
+
+theorem triangle_obstruction (a b c : V) (hab : G.Adj a b)
+    (hbc : G.Adj b c) (hca : G.Adj c a) :
+    convexHull ℝ (psdSquareVectors G) ≠ matchingPolytope G := by
+  obtain ⟨x,hx,_,hn⟩ := triangle_binary_witness G a b c hab hbc hca
+  intro he
+  apply hn
+  rw [← he]
+  exact subset_convexHull ℝ (psdSquareVectors G) hx
 
 theorem psdSquares_convexHull_eq_iff :
     convexHull ℝ (psdSquareVectors G) = matchingPolytope G ↔ NoTriangle G := by
@@ -124,5 +142,33 @@ theorem matching_optimizer_is_psd_optimizer (hG : NoTriangle G)
     rw [edmonds_matching_polytope G,← psdSquares_convexHull_eq_matchingPolytope G hG]
     exact subset_convexHull ℝ (psdSquareVectors G) hy
   exact hh hmem
+
+theorem matchingVectors_finite : (matchingVectors G).Finite := by
+  classical
+  let f : (G.edgeSet → Bool) → (G.edgeSet → ℝ) :=
+    fun b e => if b e then 1 else 0
+  apply (Set.finite_range f).subset
+  rintro x ⟨M,_,rfl⟩
+  refine ⟨fun e => decide ((e : Sym2 V) ∈ M.edgeSet),?_⟩
+  funext e
+  by_cases h : (e : Sym2 V) ∈ M.edgeSet <;> simp [f,incidence,h]
+
+theorem exists_common_weighted_optimizer (hG : NoTriangle G) (w : G.edgeSet → ℝ) :
+    ∃ x ∈ matchingVectors G, x ∈ psdSquareVectors G ∧
+      (∀ y ∈ matchingVectors G, weightValue G w y ≤ weightValue G w x) ∧
+      (∀ y ∈ psdSquareVectors G, weightValue G w y ≤ weightValue G w x) := by
+  classical
+  let F := (matchingVectors_finite G).toFinset
+  have hzero : Multi.chi (∅ : Finset G.edgeSet) ∈ matchingVectors G := by
+    apply chi_mem_matchingVectors G
+    intro v
+    simp [Multi.gcut]
+  have hF : F.Nonempty := ⟨_, (Set.Finite.mem_toFinset _).2 hzero⟩
+  obtain ⟨x,hx,hmax⟩ := Finset.exists_max_image F (weightValue G w) hF
+  have hx' : x ∈ matchingVectors G := (Set.Finite.mem_toFinset _).1 hx
+  have hm : ∀ y ∈ matchingVectors G, weightValue G w y ≤ weightValue G w x :=
+    fun y hy => hmax y ((Set.Finite.mem_toFinset _).2 hy)
+  obtain ⟨hp,ho⟩ := matching_optimizer_is_psd_optimizer G hG w x hx' hm
+  exact ⟨x,hx',hp,hm,ho⟩
 
 end PSDEdmonds
