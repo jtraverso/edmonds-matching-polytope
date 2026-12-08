@@ -27,7 +27,7 @@ theorem sum_incidence_eq_card (M : G.Subgraph) :
   classical
   rw [incidence_eq_chi]
   simp only [Multi.chi]
-  rw [Finset.sum_boole]
+  rw [← Finset.sum_filter]
   simp
 
 /-- A maximum-cardinality matching and a maximum-Frobenius PSD correction
