@@ -1,0 +1,48 @@
+name: PSD Edmonds Paper II
+on:
+  push:
+    branches:
+      - research/psd-edmonds-paper-ii
+    paths:
+      - 'MatchingPolytope/PSD*.lean'
+      - '.github/workflows/psd-edmonds.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: true
+      - name: Build Paper II and imported Edmonds theorem
+        run: lake build MatchingPolytope.PSDEdmonds
+      - name: Audit exact axiom dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean MatchingPolytope/PSDAudit.lean 2>&1 | tee psd-axioms.txt
+          python3 - <<'PY'
+          import re, pathlib
+          expected = re.findall(r'^#print axioms (\S+)', pathlib.Path('MatchingPolytope/PSDAudit.lean').read_text(), re.M)
+          text = pathlib.Path('psd-axioms.txt').read_text()
+          found = dict(re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", text))
+          assert len(expected) == len(set(expected))
+          assert set(found) == set(expected), (set(expected)-set(found), set(found)-set(expected))
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          for name, axioms in found.items():
+              assert set(a.strip() for a in axioms.split(',') if a.strip()) <= allowed, (name,axioms)
+          print(f'PASS: {len(expected)}/{len(expected)} declarations, no extra axioms or sorryAx')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: psd-edmonds-axiom-audit
+          path: psd-axioms.txt
