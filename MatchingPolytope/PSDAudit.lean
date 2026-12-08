@@ -1,7 +1,8 @@
 module
 
 public import MatchingPolytope.PSDFrobenius
-public import MatchingPolytope.PSDInertia
+public import MatchingPolytope.PSDBlossom
+public import MatchingPolytope.PSDClassification
 
 #print axioms PSDEdmonds.square_le_positive_indicator
 #print axioms PSDEdmonds.square_le_negative_indicator
@@ -55,3 +56,11 @@ public import MatchingPolytope.PSDInertia
 #print axioms PSDEdmonds.positive_slack_zero_iff
 #print axioms PSDEdmonds.negative_slack_zero_iff
 #print axioms PSDEdmonds.moment_square_eq_inertia_iff
+
+#print axioms PSDEdmonds.odd_moment_saturation
+#print axioms PSDEdmonds.cube_eq_self_of_trinary_spectrum
+#print axioms PSDEdmonds.saturated_blossom_cube_eq
+#print axioms PSDEdmonds.all_edges_matchingVector_of_degree_le_one
+#print axioms PSDEdmonds.embedded_two_leaf_power_obstruction
+#print axioms PSDEdmonds.power_convexHull_eq_iff_degree
+#print axioms PSDEdmonds.power_convexHull_classification
