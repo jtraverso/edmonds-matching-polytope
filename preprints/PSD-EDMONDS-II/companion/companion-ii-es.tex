@@ -1,0 +1,168 @@
+% Adapted from the author's public Erdos Paper IV v1.23 series_template.tex.
+\documentclass[spanish,11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\providecommand{\mathscr}{\mathcal}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{microtype,parskip}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{xcolor,xurl}
+\usepackage{hyperref,bookmark}
+\usepackage{etoolbox,needspace}
+\setcounter{secnumdepth}{-\maxdimen}
+\setlength{\emergencystretch}{3em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcounter{none}
+\AtBeginEnvironment{longtable}{\Needspace{8\baselineskip}\small}
+\pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{7\baselineskip}}{}{}
+\pretocmd{\subsubsection}{\Needspace{6\baselineskip}}{}{}
+\urlstyle{same}
+
+\usepackage{graphicx}
+\providecommand{\pandocbounded}[1]{#1}
+
+\usepackage{float}
+
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+\raggedbottom
+\widowpenalty=7000 \clubpenalty=7000
+\hypersetup{colorlinks=true,allcolors=blue!32!black,pdfauthor={Juan Pablo Traverso Gianini},pdftitle={Paper II - Formal companion (es)}}
+\begin{document}\begin{center}{\LARGE\bfseries Companion de formalización de \emph{Conos semidefinidos positivos dispersos y politopos de emparejamientos}\par}\medskip \textbf{Juan Pablo Traverso Gianini · Paper II · Borrador de investigación 0.4 · 8 de diciembre de 2026}\end{center}
+\section{1. Correspondencia entre el manuscrito y los enunciados formales}\label{correspondencia-entre-el-manuscrito-y-los-enunciados-formales}
+
+Los vértices forman un tipo finito \(V\). Cada arista no orientada es un elemento del conjunto de aristas del grafo simple \(G\), de modo que los vectores de pesos tienen una coordenada por arista. En Lean, la matriz \(A\) representa la corrección \(Y\) del artículo. Las hipótesis son la simetría hermítica sobre los reales, la condición semidefinida positiva de \(I+A\) y la condición de soporte \texttt{Supported G A}. Esta última anula la diagonal y permite valores nulos sobre cualquier arista. El subtipo que indexa cada bloque principal admite también el conjunto vacío. \href{../manuscript/paper-ii-es.pdf}{Manuscrito en español}
+
+\textbf{Teorema 1.1.} La prueba parte de dos desigualdades escalares, una por cada signo del autovalor. Al sumar se cancelan los momentos primero y tercero. En cada bloque principal de orden impar, la cota de traza resultante cuenta las dos orientaciones de cada arista interna. La cota de grado se obtiene evaluando una forma cuadrática en un vector construido a partir de una fila. Así, el vector de cuadrados de las entradas sobre las aristas pertenece al politopo de emparejamientos. Para la inclusión inversa, la matriz de adyacencia de cada emparejamiento realiza su vector de incidencia como vector de cuadrados. El desarrollo importa el teorema histórico \texttt{Matching\allowbreak{}Polytope.\allowbreak{}edmonds\_\allowbreak{}matching\_\allowbreak{}polytope} para identificar la envolvente de los vectores de incidencia con el conjunto definido por las desigualdades lineales. \href{https://github.com/jtraverso/edmonds-matching-polytope/tree/6198b8314ac88a5638120fcf15d5b58c024caaab}{Fuente del teorema de Edmonds}
+
+\textbf{Lema 2.1 y Proposición 3.1.} Los recuentos de autovalores estrictamente positivos y estrictamente negativos incluyen sus multiplicidades. En el caso de igualdad en la cota de inercia, cada autovalor anula su término de holgura y el espectro queda contenido en \(\{-1,0,1\}\). Si un bloque impar de orden \(2k+1\) satura su desigualdad, la traza nula iguala las multiplicidades positiva y negativa. El segundo momento fija su valor común en \(k\). Queda un solo autovalor nulo. Al sumar la identidad, los autovalores pasan a ser \(0,1,2\) con multiplicidades \(k,1,k\), respectivamente. El rango del bloque desplazado es \(k+1\). La sección 2 identifica los pasos del argumento que tienen una declaración auditada.
+
+\textbf{Corolario 5.1 y Teorema 5.2.} Un mismo emparejamiento alcanza el máximo del funcional lineal en el politopo y en la imagen cuadrática PSD, incluso si algunos pesos son negativos. Los pesos unitarios y el doble conteo de las aristas convierten el cuadrado de la norma de Frobenius en el doble de la cardinalidad de un emparejamiento máximo en el óptimo. Para \(r\ge2\), elevar a la potencia correspondiente disminuye o conserva cada coordenada cuadrática en \([0,1]\) y fija los vectores de incidencia. Por debajo de dos, dos aristas adyacentes permiten construir una corrección cuyas coordenadas, una vez elevada cada entrada absoluta a \(r\), violan la desigualdad de grado del vértice común. Con grado máximo a lo sumo uno, los bloques de dos por dos realizan de forma independiente el cubo completo de las aristas.
+
+\textbf{Teorema 5.3 y Corolario 6.1.} En una estrella, la imagen cuadrática es un símplex. En un camino de cuatro vértices distintos, el punto medio de dos emparejamientos carece de realización cuadrática. La obstrucción vale incluso si el camino tiene una cuerda, porque las demás coordenadas del punto medio se anulan. La cota adaptativa de la sección 6 combina el máximo de Frobenius con Cauchy--Schwarz y la fórmula dual del Paper I. Los dos desarrollos Lean tienen versiones de sus dependencias fijadas por separado.
+
+\section{2. Verificación e índice de declaraciones}\label{verificaciuxf3n-e-uxedndice-de-declaraciones}
+
+El índice registra 72 declaraciones distintas de la ejecución satisfactoria en el commit \texttt{94dd85ab\allowbreak{}f873f588\allowbreak{}61bb0ab5\allowbreak{}bd24a830\allowbreak{}79c7a149}. El entorno combina Lean 4.35.0-rc3 con la revisión de mathlib \texttt{c55e6e78\allowbreak{}6f49471c\allowbreak{}72fbddbe\allowbreak{}c5415808\allowbreak{}896aec1e}. Exactamente 71 declaraciones usan los tres axiomas de extensionalidad proposicional, elección clásica y corrección de cocientes. La prueba de que la estrella de dos hojas está libre de triángulos utiliza únicamente \texttt{propext} y \texttt{Quot.\allowbreak{}sound}. \href{https://github.com/jtraverso/edmonds-matching-polytope/tree/94dd85abf873f58861bb0ab5bd24a83079c7a149}{Fuentes} · \href{https://github.com/jtraverso/edmonds-matching-polytope/actions/runs/48160615956}{Compilación y auditoría} · \href{../verification/axiom-audit-72.txt}{Transcripción exacta}
+
+La auditoría abarca las dos direcciones del Teorema 1.1, la cota de inercia y su caso de igualdad en el Lema 2.1, así como el espectro, la identidad cúbica y el rango del bloque desplazado en la Proposición 3.1. Incluye la obtención del óptimo ponderado, el máximo de Frobenius, la clasificación de todos los exponentes positivos (Teorema 5.2) y la caracterización de la imagen cuadrática (Teorema 5.3). El enunciado formal del Teorema 5.3 utiliza la condición local equivalente de que cada arista tenga un extremo de grado a lo sumo uno. Para el Corolario 6.1, las declaraciones auditadas acotan la suma ordenada de valores absolutos por \(2\sqrt{m\nu(G)}\). La identificación de su máximo con el presupuesto adaptativo utiliza la fórmula dual del Paper I, como se explica en la sección 6 del manuscrito.
+
+Todos los nombres pertenecen al espacio \texttt{PSDEdmonds}. Bajo cada módulo, la lista de axiomas impresa corresponde a cada declaración del grupo.
+
+\subsection{PSDMoments}\label{psdmoments}
+
+Axiomas \texttt{[propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound]}.
+
+\texttt{square\_\allowbreak{}le\_\allowbreak{}positive\_\allowbreak{}indicator}, \texttt{square\_\allowbreak{}le\_\allowbreak{}negative\_\allowbreak{}indicator}, \texttt{moment\_\allowbreak{}square\_\allowbreak{}bound}.
+
+\subsection{PSDMatrix}\label{psdmatrix}
+
+Axiomas \texttt{[propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound]}.
+
+\texttt{trace\_\allowbreak{}pow\_\allowbreak{}eq\_\allowbreak{}sum\_\allowbreak{}eigenvalues}, \texttt{eigenvalue\_\allowbreak{}ge\_\allowbreak{}neg\_\allowbreak{}one}, \texttt{trace\_\allowbreak{}square\_\allowbreak{}bound}, \texttt{trace\_\allowbreak{}cube\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}triple\_\allowbreak{}zero}, \texttt{trace\_\allowbreak{}square\_\allowbreak{}eq\_\allowbreak{}entry\_\allowbreak{}square}, \texttt{entry\_\allowbreak{}square\_\allowbreak{}bound}, \texttt{row\_\allowbreak{}square\_\allowbreak{}bound}, \texttt{principal\_\allowbreak{}entry\_\allowbreak{}square\_\allowbreak{}bound}.
+
+\subsection{PSDEdmonds}\label{psdedmonds}
+
+Axiomas \texttt{[propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound]}.
+
+\texttt{supported\_\allowbreak{}triple\_\allowbreak{}zero}, \texttt{edge\allowbreak{}Square\_\allowbreak{}pair}, \texttt{edge\allowbreak{}Square\_\allowbreak{}nonneg}, \texttt{row\_\allowbreak{}eq\_\allowbreak{}inner\_\allowbreak{}cut}, \texttt{row\_\allowbreak{}eq\_\allowbreak{}cut}, \texttt{double\_\allowbreak{}inner\_\allowbreak{}edges}, \texttt{squares\_\allowbreak{}mem\_\allowbreak{}matching\allowbreak{}Polytope}, \texttt{convex\_\allowbreak{}psd\allowbreak{}Squares\_\allowbreak{}subset}, \texttt{psd\_\allowbreak{}one\_\allowbreak{}add\_\allowbreak{}of\_\allowbreak{}row\_\allowbreak{}sum\_\allowbreak{}le\_\allowbreak{}one}, \texttt{matching\allowbreak{}Vectors\_\allowbreak{}subset\_\allowbreak{}psd\allowbreak{}Squares}, \texttt{psd\allowbreak{}Squares\_\allowbreak{}convex\allowbreak{}Hull\_\allowbreak{}eq\_\allowbreak{}matching\allowbreak{}Polytope}.
+
+\subsection{PSDConsequences}\label{psdconsequences}
+
+Axiomas \texttt{[propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound]}.
+
+\texttt{triangle\_\allowbreak{}binary\_\allowbreak{}witness}, \texttt{triangle\_\allowbreak{}obstruction}, \texttt{psd\allowbreak{}Squares\_\allowbreak{}convex\allowbreak{}Hull\_\allowbreak{}eq\_\allowbreak{}iff}, \texttt{weight\allowbreak{}Value\_\allowbreak{}smul\_\allowbreak{}add}, \texttt{matching\_\allowbreak{}optimizer\_\allowbreak{}is\_\allowbreak{}psd\_\allowbreak{}optimizer}, \texttt{matching\allowbreak{}Vectors\_\allowbreak{}finite}, \texttt{exists\_\allowbreak{}common\_\allowbreak{}weighted\_\allowbreak{}optimizer}.
+
+\subsection{PSDPowers}\label{psdpowers}
+
+Axiomas \texttt{[propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound]}.
+
+\texttt{matching\allowbreak{}Polytope\_\allowbreak{}downward}, \texttt{matching\allowbreak{}Polytope\_\allowbreak{}coordinate\_\allowbreak{}le\_\allowbreak{}one}, \texttt{matching\allowbreak{}Vectors\_\allowbreak{}binary}, \texttt{square\_\allowbreak{}rpow\_\allowbreak{}eq\_\allowbreak{}abs\_\allowbreak{}rpow}, \texttt{binary\_\allowbreak{}fixed\_\allowbreak{}by\_\allowbreak{}power}, \texttt{matching\allowbreak{}Vectors\_\allowbreak{}subset\_\allowbreak{}power\allowbreak{}Vectors}, \texttt{power\allowbreak{}Vectors\_\allowbreak{}subset\_\allowbreak{}matching\allowbreak{}Polytope}, \texttt{power\_\allowbreak{}convex\allowbreak{}Hull\_\allowbreak{}eq\_\allowbreak{}matching\allowbreak{}Polytope}, \texttt{power\_\allowbreak{}convex\allowbreak{}Hull\_\allowbreak{}eq\_\allowbreak{}iff}, \texttt{half\_\allowbreak{}power\_\allowbreak{}mass\_\allowbreak{}gt\_\allowbreak{}one}.
+
+\subsection{PSDSharpness}\label{psdsharpness}
+
+Axiomas \texttt{[propext, Quot.\allowbreak{}sound]}.
+
+\texttt{two\allowbreak{}Leaf\allowbreak{}Star\_\allowbreak{}no\allowbreak{}Triangle}.
+
+Axiomas \texttt{[propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound]}.
+
+\texttt{two\allowbreak{}Leaf\allowbreak{}Star\_\allowbreak{}power\_\allowbreak{}obstruction}, \texttt{power\_\allowbreak{}threshold\_\allowbreak{}uniform}.
+
+\subsection{PSDFrobenius}\label{psdfrobenius}
+
+Axiomas \texttt{[propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound]}.
+
+\texttt{trace\_\allowbreak{}square\_\allowbreak{}eq\_\allowbreak{}twice\_\allowbreak{}edge\_\allowbreak{}square}, \texttt{sum\_\allowbreak{}incidence\_\allowbreak{}eq\_\allowbreak{}card}, \texttt{exists\_\allowbreak{}matching\_\allowbreak{}trace\_\allowbreak{}optimizer}.
+
+\subsection{PSDInertia}\label{psdinertia}
+
+Axiomas \texttt{[propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound]}.
+
+\texttt{positive\allowbreak{}Count\_\allowbreak{}cast}, \texttt{negative\allowbreak{}Count\_\allowbreak{}cast}, \texttt{moment\_\allowbreak{}square\_\allowbreak{}bound\_\allowbreak{}inertia}, \texttt{positive\_\allowbreak{}slack\_\allowbreak{}zero\_\allowbreak{}iff}, \texttt{negative\_\allowbreak{}slack\_\allowbreak{}zero\_\allowbreak{}iff}, \texttt{moment\_\allowbreak{}square\_\allowbreak{}eq\_\allowbreak{}inertia\_\allowbreak{}iff}.
+
+\subsection{PSDBlossom}\label{psdblossom}
+
+Axiomas \texttt{[propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound]}.
+
+\texttt{odd\_\allowbreak{}moment\_\allowbreak{}saturation}, \texttt{cube\_\allowbreak{}eq\_\allowbreak{}self\_\allowbreak{}of\_\allowbreak{}trinary\_\allowbreak{}spectrum}, \texttt{saturated\_\allowbreak{}blossom\_\allowbreak{}cube\_\allowbreak{}eq}, \texttt{blossom\_\allowbreak{}saturation\_\allowbreak{}iff\_\allowbreak{}spectrum}.
+
+\subsection{PSDClassification}\label{psdclassification}
+
+Axiomas \texttt{[propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound]}.
+
+\texttt{all\_\allowbreak{}edges\_\allowbreak{}matching\allowbreak{}Vector\_\allowbreak{}of\_\allowbreak{}degree\_\allowbreak{}le\_\allowbreak{}one}, \texttt{embedded\_\allowbreak{}two\_\allowbreak{}leaf\_\allowbreak{}power\_\allowbreak{}obstruction}, \texttt{power\_\allowbreak{}convex\allowbreak{}Hull\_\allowbreak{}eq\_\allowbreak{}iff\_\allowbreak{}degree}, \texttt{power\_\allowbreak{}convex\allowbreak{}Hull\_\allowbreak{}classification}.
+
+\subsection{PSDStarSufficiency}\label{psdstarsufficiency}
+
+Axiomas \texttt{[propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound]}.
+
+\texttt{no\allowbreak{}Triangle\_\allowbreak{}of\_\allowbreak{}leaf\_\allowbreak{}endpoint}, \texttt{psd\_\allowbreak{}one\_\allowbreak{}add\_\allowbreak{}of\_\allowbreak{}leaf\_\allowbreak{}endpoint}, \texttt{psd\allowbreak{}Squares\_\allowbreak{}eq\_\allowbreak{}of\_\allowbreak{}leaf\_\allowbreak{}endpoint}.
+
+\subsection{PSDRawPath}\label{psdrawpath}
+
+Axiomas \texttt{[propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound]}.
+
+\texttt{saturated\_\allowbreak{}row\_\allowbreak{}mul\allowbreak{}Vec}, \texttt{embedded\_\allowbreak{}three\_\allowbreak{}edge\_\allowbreak{}path\_\allowbreak{}obstruction}.
+
+\subsection{PSDStarClassification}\label{psdstarclassification}
+
+Axiomas \texttt{[propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound]}.
+
+\texttt{leaf\_\allowbreak{}endpoint\_\allowbreak{}of\_\allowbreak{}psd\allowbreak{}Squares\_\allowbreak{}eq}, \texttt{psd\allowbreak{}Squares\_\allowbreak{}eq\_\allowbreak{}iff\_\allowbreak{}leaf\_\allowbreak{}endpoint}.
+
+\subsection{PSDDegreeOne}\label{psddegreeone}
+
+Axiomas \texttt{[propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound]}.
+
+\texttt{matching\allowbreak{}Polytope\_\allowbreak{}eq\_\allowbreak{}unit\allowbreak{}Cube\_\allowbreak{}of\_\allowbreak{}degree\_\allowbreak{}le\_\allowbreak{}one}, \texttt{power\allowbreak{}Vectors\_\allowbreak{}eq\_\allowbreak{}unit\allowbreak{}Cube\_\allowbreak{}of\_\allowbreak{}degree\_\allowbreak{}le\_\allowbreak{}one}.
+
+\subsection{PSDBlossomRank}\label{psdblossomrank}
+
+Axiomas \texttt{[propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound]}.
+
+\texttt{rank\_\allowbreak{}one\_\allowbreak{}add\_\allowbreak{}of\_\allowbreak{}trinary\_\allowbreak{}spectrum}, \texttt{saturated\_\allowbreak{}blossom\_\allowbreak{}shifted\_\allowbreak{}rank}.
+
+\subsection{PSDAdaptiveBound}\label{psdadaptivebound}
+
+Axiomas \texttt{[propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound]}.
+
+\texttt{sum\_\allowbreak{}abs\_\allowbreak{}eq\_\allowbreak{}twice\_\allowbreak{}edge\_\allowbreak{}abs}, \texttt{exists\_\allowbreak{}matching\_\allowbreak{}entrywise\_\allowbreak{}bound}.
+
+\section{3. Reproducción de los cálculos}\label{reproducciuxf3n-de-los-cuxe1lculos}
+
+Con la versión de Lean indicada, ejecútense los siguientes comandos desde la raíz del repositorio en la revisión auditada. El primero descarga las dependencias compiladas de mathlib. El segundo compila los módulos importados. El último ejecuta Lean sobre el archivo de auditoría e imprime las dependencias axiomáticas de las declaraciones consultadas.
+
+\begin{verbatim}
+lake exe cache get
+lake build MatchingPolytope.PSDAudit
+lake env lean MatchingPolytope/PSDAudit.lean
+\end{verbatim}
+
+Un script de Python comprueba las cuatro identidades cúbicas con aritmética racional, enumera los 1.100 grafos etiquetados de órdenes cero a cinco y comprueba 289 puntos racionales en la sección del camino de cuatro vértices de la figura. Entre los grafos enumerados, 440 están libres de triángulos, 148 son bosques de estrellas y 44 tienen grado máximo a lo sumo uno. En el punto medio de la figura 1, el determinante de \(I+Y\) es \(-1/4\) para cualquier elección de signos. Estos cálculos finitos ilustran la diferencia entre las clases de grafos y proporcionan casos de prueba exactos para la figura. \href{../verification/check_examples.py}{Script} · \href{../verification/examples.txt}{Salida}
+\end{document}

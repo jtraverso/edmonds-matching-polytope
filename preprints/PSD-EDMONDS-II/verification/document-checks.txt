@@ -1,0 +1,5 @@
+paper-ii-en: 8 pages, 17 equation tags, 13 Markdown links
+paper-ii-es: 9 pages, 17 equation tags, 13 Markdown links
+companion-ii-en: 4 pages, 0 equation tags, 7 Markdown links
+companion-ii-es: 4 pages, 0 equation tags, 7 Markdown links
+SHA-256 manifest: 27 matching files

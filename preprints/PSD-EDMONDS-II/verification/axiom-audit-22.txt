@@ -1,0 +1,29 @@
+Certified source: 79bc30742981f888164f8c392877da69547a3a39
+CI: https://github.com/jtraverso/edmonds-matching-polytope/actions/runs/48133333882
+Lean v4.35.0-rc3; mathlib c55e6e786f49471c72fbddbec5415808896aec1e
+Build completed successfully (8968 tasks).
+
+'PSDEdmonds.square_le_positive_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDEdmonds.square_le_negative_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDEdmonds.moment_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDEdmonds.trace_pow_eq_sum_eigenvalues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDEdmonds.eigenvalue_ge_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDEdmonds.trace_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDEdmonds.trace_cube_zero_of_triple_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDEdmonds.trace_square_eq_entry_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDEdmonds.entry_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDEdmonds.row_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDEdmonds.principal_entry_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDEdmonds.supported_triple_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDEdmonds.edgeSquare_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDEdmonds.edgeSquare_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDEdmonds.row_eq_inner_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDEdmonds.row_eq_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDEdmonds.double_inner_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDEdmonds.squares_mem_matchingPolytope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDEdmonds.convex_psdSquares_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDEdmonds.psd_one_add_of_row_sum_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDEdmonds.matchingVectors_subset_psdSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PSDEdmonds.psdSquares_convexHull_eq_matchingPolytope' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS: 22/22 declarations, exactly propext, Classical.choice, Quot.sound; no extra axioms or sorryAx.
