@@ -118,7 +118,7 @@ theorem matching_optimizer_is_psd_optimizer (hG : NoTriangle G)
         add_le_add (mul_le_mul_of_nonneg_left hx ha) (mul_le_mul_of_nonneg_left hy hb)
       _ = _ := by rw [← add_mul,hab,one_mul]
   have hinc : matchingVectors G ⊆ H := hmax
-  have hh := convexHull_minimal hinc hH
+  have hh := convexHull_min hinc hH
   intro y hy
   have hmem : y ∈ convexHull ℝ (matchingVectors G) := by
     rw [edmonds_matching_polytope G,← psdSquares_convexHull_eq_matchingPolytope G hG]
