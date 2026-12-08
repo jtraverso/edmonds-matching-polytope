@@ -40,7 +40,8 @@ theorem eigenvalue_ge_neg_one (A : Matrix V V ℝ) (hA : A.IsHermitian)
   have hp : ((1:ℝ) • (1 : Matrix V V ℝ)-(-1:ℝ) • A).PosSemidef := by
     simpa [neg_smul,sub_neg_eq_add] using hPSD
   have he := (Matrix.posSemidef_iff_isHermitian_and_spectrum_nonneg.mp hp).2 hm
-  linarith
+  change 0 ≤ (1:ℝ)-(-1:ℝ)*hA.eigenvalues i at he
+  linarith only [he]
 
 theorem trace_square_bound (A : Matrix V V ℝ) (hA : A.IsHermitian)
     (hPSD : ((1 : Matrix V V ℝ)+A).PosSemidef)
@@ -148,10 +149,17 @@ theorem principal_entry_square_bound (A : Matrix V V ℝ) (hA : A.IsHermitian)
   have hP := hPSD.submatrix (Subtype.val : S → V)
   rw [hI] at hP
   have h := entry_square_bound B hB hP (fun i => hd i) (fun i j k => ht i j k)
-  change (∑ i : S, ∑ j : S, A i j ^ 2) ≤
-    2*((Fintype.card S / 2 : ℕ):ℝ) at h
-  rw [Fintype.card_coe] at h
-  simp_rw [Finset.sum_coe_sort] at h
+  have hrow (i : S) : (∑ j : S, B i j ^ 2) =
+      ∑ j ∈ S, A (i : V) j ^ 2 := by
+    change (∑ j : S, A (i : V) (j : V) ^ 2) = _
+    exact Finset.sum_coe_sort S (fun j : V => A (i : V) j ^ 2)
+  have hsum : (∑ i : S, ∑ j : S, B i j ^ 2) =
+      ∑ i ∈ S, ∑ j ∈ S, A i j ^ 2 := by
+    calc
+      _ = ∑ i : S, ∑ j ∈ S, A (i : V) j ^ 2 :=
+        Finset.sum_congr rfl (fun i _ => hrow i)
+      _ = _ := Finset.sum_coe_sort S (fun i : V => ∑ j ∈ S, A i j ^ 2)
+  rw [hsum,Fintype.card_coe] at h
   exact h
 
 end PSDEdmonds
