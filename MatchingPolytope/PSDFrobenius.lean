@@ -26,8 +26,11 @@ theorem sum_incidence_eq_card (M : G.Subgraph) :
     (∑ e, incidence G M e) = ((edgesOf G M).card : ℝ) := by
   classical
   rw [incidence_eq_chi]
-  simp only [Multi.chi]
   calc
+    _ = ∑ e : G.edgeSet, if e ∈ edgesOf G M then (1 : ℝ) else 0 := by
+      apply Finset.sum_congr rfl
+      intro e _
+      by_cases he : e ∈ edgesOf G M <;> simp [Multi.chi, he]
     _ = ∑ _e ∈ edgesOf G M, (1 : ℝ) :=
       Finset.sum_ite_mem_eq (edgesOf G M) (fun _ => (1 : ℝ))
     _ = _ := by simp
