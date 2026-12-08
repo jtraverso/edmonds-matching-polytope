@@ -36,6 +36,7 @@ def edgeSquare (A : Matrix V V ℝ) (hA : A.IsHermitian) : G.edgeSet → ℝ :=
   fun e => Sym2.lift ⟨fun i j => A i j ^ 2,
     fun i j => by
       have h : A i j = A j i := by simpa using hA.apply j i
+      change A i j ^ 2 = A j i ^ 2
       rw [h]⟩ e.1
 
 theorem edgeSquare_pair (A : Matrix V V ℝ) (hA : A.IsHermitian)
@@ -126,7 +127,7 @@ theorem squares_mem_matchingPolytope (hG : NoTriangle G)
     (A : Matrix V V ℝ) (hA : A.IsHermitian)
     (hPSD : ((1 : Matrix V V ℝ)+A).PosSemidef)
     (hs : Supported G A) : edgeSquare G A hA ∈ matchingPolytope G := by
-  have hd : ∀ i, A i i = 0 := fun i => hs i i (G.loopless i)
+  have hd : ∀ i, A i i = 0 := fun i => hs i i G.irrefl
   have ht := supported_triple_zero G A hs hG
   refine ⟨edgeSquare_nonneg G A hA,?_,?_⟩
   · intro i
@@ -148,7 +149,7 @@ def psdSquareVectors : Set (G.edgeSet → ℝ) :=
 
 theorem convex_psdSquares_subset (hG : NoTriangle G) :
     convexHull ℝ (psdSquareVectors G) ⊆ matchingPolytope G := by
-  apply convexHull_minimal _ (convex_matchingPolytope G)
+  apply convexHull_min _ (convex_matchingPolytope G)
   rintro x ⟨A,hA,hPSD,hs,rfl⟩
   exact squares_mem_matchingPolytope G hG A hA hPSD hs
 
@@ -182,9 +183,15 @@ theorem psd_one_add_of_row_sum_le_one (A : Matrix V V ℝ) (hA : A.IsHermitian)
       2*∑ i, v i ^ 2 := by
     simp only [mul_add,Finset.sum_add_distrib,hcol]
     linarith only [hrow]
-  simp only [Finset.sum_neg_distrib,← Finset.mul_sum] at hp
-  simp only [dotProduct,Matrix.mulVec,Finset.mul_sum,← pow_two]
-  linarith only [hp,hsum]
+  have hsumtest :
+      -(∑ i, ∑ j, A i j * (v i ^ 2 + v j ^ 2)) ≤
+        2 * (∑ i, ∑ j, v i * (A i j * v j)) := by
+    simpa only [Finset.sum_neg_distrib, ← Finset.mul_sum] using
+      (show (∑ i : V, ∑ j : V, -(A i j * (v i ^ 2 + v j ^ 2))) ≤
+        ∑ i : V, ∑ j : V, 2 * (v i * (A i j * v j)) from hp)
+  change (∑ i, v i * v i) + (∑ i, v i * ∑ j, A i j * v j) ≥ 0
+  simp only [Finset.mul_sum, ← pow_two]
+  linarith only [hsumtest,hsum]
 
 /-- A matching incidence vector is the square of its 0-1 adjacency
 correction. No triangle-free hypothesis is needed in this direction. -/
