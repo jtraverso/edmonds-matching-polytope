@@ -3,6 +3,8 @@ module
 public import MatchingPolytope.PSDFrobenius
 public import MatchingPolytope.PSDBlossom
 public import MatchingPolytope.PSDClassification
+public import MatchingPolytope.PSDStarSufficiency
+public import MatchingPolytope.PSDRawPath
 
 #print axioms PSDEdmonds.square_le_positive_indicator
 #print axioms PSDEdmonds.square_le_negative_indicator
@@ -64,3 +66,9 @@ public import MatchingPolytope.PSDClassification
 #print axioms PSDEdmonds.embedded_two_leaf_power_obstruction
 #print axioms PSDEdmonds.power_convexHull_eq_iff_degree
 #print axioms PSDEdmonds.power_convexHull_classification
+
+#print axioms PSDEdmonds.noTriangle_of_leaf_endpoint
+#print axioms PSDEdmonds.psd_one_add_of_leaf_endpoint
+#print axioms PSDEdmonds.psdSquares_eq_of_leaf_endpoint
+#print axioms PSDEdmonds.saturated_row_mulVec
+#print axioms PSDEdmonds.embedded_three_edge_path_obstruction

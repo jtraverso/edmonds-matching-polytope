@@ -62,19 +62,22 @@ theorem embedded_two_leaf_power_obstruction (a b c : V)
     rw [star_trivial]
     by_cases hij : i = j
     · simp [A, hij]
-    · simp [A, hij, hij.symm, mul_comm]
+    · simp [A, hij, Ne.symm hij, mul_comm]
   let d : V → ℝ := fun i => 1 - u i * u i - v i * v i
   have hd : (Matrix.diagonal d).PosSemidef := by
     apply Matrix.posSemidef_diagonal_iff.mpr
     intro i
     by_cases hi : i = a
     · subst i
-      simp only [d, u, v, if_pos rfl]
-      nlinarith only [ht]
+      simp [d, u, v] <;>
+        nlinarith only [ht]
     · by_cases hb : i = b
       · subst i
         simp [d, u, v, hi, hbc]
-      · by_cases hc : i = c <;> simp [d, u, v, hi, hb, hc]
+      · by_cases hc : i = c
+        · subst i
+          simp [d, u, v, hi, hb]
+        · simp [d, u, v, hi, hb, hc]
   have gram (w : V → ℝ) : (Matrix.vecMulVec w w).PosSemidef := by
     simpa only [star_trivial] using Matrix.posSemidef_vecMulVec_self_star w
   have he : (1 : Matrix V V ℝ) + A =
@@ -97,18 +100,28 @@ theorem embedded_two_leaf_power_obstruction (a b c : V)
           rcases hi with rfl | rfl <;> rcases hj with rfl | rfl <;>
             first | exact hij rfl | exact hn hab | exact hn hab.symm
         by_cases hi : i = a ∨ i = b
-        · have hj := fun h => hu ⟨hi, h⟩
-          simp [u, fun h => hj (Or.inl h), fun h => hj (Or.inr h)]
-        · simp [u, fun h => hi (Or.inl h), fun h => hi (Or.inr h)]
+        · have hja : j ≠ a := fun h => hu ⟨hi, Or.inl h⟩
+          have hjk : j ≠ b := fun h => hu ⟨hi, Or.inr h⟩
+          have hz : u j = 0 := by simp [u, hja, hjk]
+          rw [hz, mul_zero]
+        · have hia : i ≠ a := fun h => hi (Or.inl h)
+          have hik : i ≠ b := fun h => hi (Or.inr h)
+          have hz : u i = 0 := by simp [u, hia, hik]
+          rw [hz, zero_mul]
       have h₂ : v i * v j = 0 := by
         have hv : ¬ ((i = a ∨ i = c) ∧ (j = a ∨ j = c)) := by
           rintro ⟨hi, hj⟩
           rcases hi with rfl | rfl <;> rcases hj with rfl | rfl <;>
             first | exact hij rfl | exact hn hac | exact hn hac.symm
         by_cases hi : i = a ∨ i = c
-        · have hj := fun h => hv ⟨hi, h⟩
-          simp [v, fun h => hj (Or.inl h), fun h => hj (Or.inr h)]
-        · simp [v, fun h => hi (Or.inl h), fun h => hi (Or.inr h)]
+        · have hja : j ≠ a := fun h => hv ⟨hi, Or.inl h⟩
+          have hjk : j ≠ c := fun h => hv ⟨hi, Or.inr h⟩
+          have hz : v j = 0 := by simp [v, hja, hjk]
+          rw [hz, mul_zero]
+        · have hia : i ≠ a := fun h => hi (Or.inl h)
+          have hik : i ≠ c := fun h => hi (Or.inr h)
+          have hz : v i = 0 := by simp [v, hia, hik]
+          rw [hz, zero_mul]
       simp [A, hij, h₁, h₂]
   have hxab : A a b = t := by simp [A, u, v, hab.ne, hab.ne.symm, hbc]
   have hxac : A a c = t := by simp [A, u, v, hac.ne, hac.ne.symm, hbc.symm]

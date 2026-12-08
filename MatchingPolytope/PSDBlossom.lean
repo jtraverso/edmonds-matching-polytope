@@ -87,8 +87,8 @@ theorem saturated_blossom_cube_eq {V : Type*} [Fintype V] [DecidableEq V]
     (hPSD : ((1 : Matrix V V ℝ)+A).PosSemidef) (hs : Supported G A)
     (S : Finset V) (k : ℕ) (hcard : S.card = 2*k+1)
     (hsat : ∑ e ∈ innerEdges G S, edgeSquare G A hA e = (k : ℝ)) :
-    (A.submatrix (Subtype.val : S → V) Subtype.val)^3 =
-      A.submatrix (Subtype.val : S → V) Subtype.val := by
+    (A.submatrix (fun i : S => (i : V)) (fun j : S => (j : V)))^3 =
+      A.submatrix (fun i : S => (i : V)) (fun j : S => (j : V)) := by
   classical
   let B : Matrix S S ℝ := A.submatrix Subtype.val Subtype.val
   have hB : B.IsHermitian := hA.submatrix _
