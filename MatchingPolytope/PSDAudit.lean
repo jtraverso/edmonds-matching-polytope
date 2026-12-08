@@ -1,6 +1,6 @@
 module
 
-public import MatchingPolytope.PSDSharpness
+public import MatchingPolytope.PSDFrobenius
 
 #print axioms PSDEdmonds.square_le_positive_indicator
 #print axioms PSDEdmonds.square_le_negative_indicator
@@ -44,3 +44,6 @@ public import MatchingPolytope.PSDSharpness
 #print axioms PSDEdmonds.twoLeafStar_noTriangle
 #print axioms PSDEdmonds.twoLeafStar_power_obstruction
 #print axioms PSDEdmonds.power_threshold_uniform
+#print axioms PSDEdmonds.trace_square_eq_twice_edge_square
+#print axioms PSDEdmonds.sum_incidence_eq_card
+#print axioms PSDEdmonds.exists_matching_trace_optimizer
