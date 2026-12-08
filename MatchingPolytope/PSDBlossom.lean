@@ -80,8 +80,8 @@ theorem cube_eq_self_of_trinary_spectrum {V : Type*} [Fintype V] [DecidableEq V]
   rw [hd]
   exact hA.spectral_theorem.symm
 
-/-- The full spectral characterization of an odd-set equality, with multiplicities. -/
 open Classical in
+/-- The full spectral characterization of an odd-set equality, with multiplicities. -/
 theorem blossom_saturation_iff_spectrum {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (hG : NoTriangle G)
     (A : Matrix V V ℝ) (hA : A.IsHermitian)
