@@ -23,7 +23,7 @@ jobs:
           lint: false
           use-mathlib-cache: true
       - name: Build Paper II and imported Edmonds theorem
-        run: lake build MatchingPolytope.PSDEdmonds
+        run: lake build MatchingPolytope.PSDSharpness
       - name: Audit exact axiom dependencies
         shell: bash
         run: |
@@ -34,6 +34,7 @@ jobs:
           expected = re.findall(r'^#print axioms (\S+)', pathlib.Path('MatchingPolytope/PSDAudit.lean').read_text(), re.M)
           text = pathlib.Path('psd-axioms.txt').read_text()
           found = dict(re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", text))
+          found.update({name: '' for name in re.findall(r"'([^']+)' does not depend on any axioms", text)})
           assert len(expected) == len(set(expected))
           assert set(found) == set(expected), (set(expected)-set(found), set(found)-set(expected))
           allowed = {'propext','Classical.choice','Quot.sound'}
