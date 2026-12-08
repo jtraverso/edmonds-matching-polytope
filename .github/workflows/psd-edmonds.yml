@@ -23,7 +23,7 @@ jobs:
           lint: false
           use-mathlib-cache: true
       - name: Build Paper II and imported Edmonds theorem
-        run: lake build MatchingPolytope.PSDFrobenius
+        run: lake build MatchingPolytope.PSDFrobenius MatchingPolytope.PSDInertia
       - name: Audit exact axiom dependencies
         shell: bash
         run: |

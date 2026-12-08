@@ -65,7 +65,8 @@ theorem positive_slack_zero_iff (x : ℝ) (hx : -1 ≤ x) :
       rcases mul_eq_zero.mp hz with h0|h0
       · right; right
         have hh : x-1=0 := by
-          rcases mul_eq_zero.mp (by simpa [pow_two] using h0) with h'|h' <;> exact h'
+          have hsq : (x-1)*(x-1) = 0 := by simpa only [pow_two] using h0
+          rcases mul_eq_zero.mp hsq with h'|h' <;> exact h'
         linarith
       · linarith
     · simp only [if_neg h] at he
@@ -94,7 +95,8 @@ theorem negative_slack_zero_iff (x : ℝ) (hx : -1 ≤ x) :
       · right; left; exact h0
       · right; right
         have hh : x-1=0 := by
-          rcases mul_eq_zero.mp (by simpa [pow_two] using h0) with h'|h' <;> exact h'
+          have hsq : (x-1)*(x-1) = 0 := by simpa only [pow_two] using h0
+          rcases mul_eq_zero.mp hsq with h'|h' <;> exact h'
         linarith
   · rintro (rfl|rfl|rfl) <;> norm_num
 
@@ -109,11 +111,11 @@ theorem moment_square_eq_inertia_iff {V : Type*} [Fintype V]
   have hp (i : V) : 0 ≤ p i := sub_nonneg.mpr (square_le_positive_indicator (a i) (ha i))
   have hq (i : V) : 0 ≤ q i := sub_nonneg.mpr (square_le_negative_indicator (a i) (ha i))
   have hps : (∑ i, p i) = 4*(positiveCount a:ℝ)-2*∑ i, a i^2 := by
-    simp [p, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
-      h1,h3,positiveCount_cast]
+    simp only [p, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
+      h1,h3,positiveCount_cast, mul_zero, add_zero, sub_zero]
   have hqs : (∑ i, q i) = 4*(negativeCount a:ℝ)-2*∑ i, a i^2 := by
-    simp [q, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
-      h1,h3,negativeCount_cast]
+    simp only [q, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
+      h1,h3,negativeCount_cast, add_zero]
   constructor
   · intro he i
     rcases le_total (positiveCount a) (negativeCount a) with h|h

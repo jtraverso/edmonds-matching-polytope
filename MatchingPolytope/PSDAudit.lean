@@ -1,6 +1,7 @@
 module
 
 public import MatchingPolytope.PSDFrobenius
+public import MatchingPolytope.PSDInertia
 
 #print axioms PSDEdmonds.square_le_positive_indicator
 #print axioms PSDEdmonds.square_le_negative_indicator
@@ -47,3 +48,10 @@ public import MatchingPolytope.PSDFrobenius
 #print axioms PSDEdmonds.trace_square_eq_twice_edge_square
 #print axioms PSDEdmonds.sum_incidence_eq_card
 #print axioms PSDEdmonds.exists_matching_trace_optimizer
+
+#print axioms PSDEdmonds.positiveCount_cast
+#print axioms PSDEdmonds.negativeCount_cast
+#print axioms PSDEdmonds.moment_square_bound_inertia
+#print axioms PSDEdmonds.positive_slack_zero_iff
+#print axioms PSDEdmonds.negative_slack_zero_iff
+#print axioms PSDEdmonds.moment_square_eq_inertia_iff

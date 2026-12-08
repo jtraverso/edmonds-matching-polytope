@@ -27,11 +27,13 @@ theorem sum_incidence_eq_card (M : G.Subgraph) :
   classical
   rw [incidence_eq_chi]
   simp only [Multi.chi]
-  rw [← Finset.sum_filter]
-  simp
+  calc
+    _ = ∑ _e ∈ edgesOf G M, (1 : ℝ) :=
+      Finset.sum_ite_mem_eq (edgesOf G M) (fun _ => (1 : ℝ))
+    _ = _ := by simp
 
 /-- A maximum-cardinality matching and a maximum-Frobenius PSD correction
-are simultaneously attained, with squared trace objective twice its size. -/
+are simultaneously attained, with the trace of the square equal to twice its size. -/
 theorem exists_matching_trace_optimizer (hG : NoTriangle G) :
     ∃ M : G.Subgraph, M.IsMatching ∧
       (∀ N : G.Subgraph, N.IsMatching → (edgesOf G N).card ≤ (edgesOf G M).card) ∧
