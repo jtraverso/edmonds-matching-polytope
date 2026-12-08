@@ -1,0 +1,33 @@
+# PSD–Edmonds Paper II — checkpoint 2026-12-08
+
+## Source and dependency contract
+
+- Independent research branch: research/psd-edmonds-paper-ii (original Edmonds main and the Paper I freeze remain untouched).
+- Imported Edmonds proof: 6198b8314ac88a5638120fcf15d5b58c024caaab, MatchingPolytope.edmonds_matching_polytope.
+- Toolchain: Lean v4.35.0-rc3; Mathlib c55e6e786f49471c72fbddbec5415808896aec1e. No cross-toolchain imports of Paper I.
+- Formal candidate: 5404186e98df47e2ec5eeeb9a77eb3b85ede4003. [CI run 48128850993](https://github.com/jtraverso/edmonds-matching-polytope/actions/runs/48128850993) was observed in progress, not yet certified.
+- Mathematical manuscript: [manuscript-en.md](manuscript-en.md), Draft 0.1. No release, DOI deposit, Palomar submission or publication.
+
+## MATH — closed arguments, pending independent review
+
+1. Finite first/third-moment lemma: each eigenvalue >= -1, moments one and three zero imply sum of squares <= 2 min(n_positive,n_negative) <= 2 floor(n/2). Two pointwise cubic polynomial certificates, exact factorizations in manuscript.
+2. PSD correction on triangle-free support: local degree via e_i - row_i test; odd sets via applying the moment bound to every principal submatrix.
+3. Every matching incidence vector is realized by its 0-1 adjacency correction; convex hull equality by Edmonds.
+4. Triangle obstruction: all-ones 3x3 block proves necessity of triangle freedom.
+5. Weighted exact quadratic optimization (arbitrary real weights), maximum Frobenius mass = 2 matching number.
+6. All absolute powers r >= 2 preserve the convex hull; 2 is sharp uniformly (two-leaf star).
+
+## FORMAL — candidate, not CERT
+
+- MatchingPolytope/PSDMoments.lean: two scalar polynomial certificates, finite moment bound.
+- MatchingPolytope/PSDMatrix.lean: spectral trace powers, eigenvalue lower bound, trace moments, local degree, principal submatrix bound.
+- MatchingPolytope/PSDEdmonds.lean: graph support, edge-square map, row and internal-edge counting via the existing Multi.sum_degree, genuine matching polytope membership, matching realization and convex hull identity.
+- MatchingPolytope/PSDAudit.lean: 22 explicit #print axioms queries. CI rejects any axiom beyond propext, Classical.choice, Quot.sound, and missing declarations.
+- .github/workflows/psd-edmonds.yml: targeted build and audit; no build on Paper I.
+
+## OPEN — certification gates
+
+- Obtain actual Lean build and exact audit output; fix any elaboration errors and repeat targeted CI. No new declaration may be marked CERT until this succeeds.
+- Formalize triangle obstruction/necessity and the weighted/power consequences if included in the full-formalization scope. They are currently mathematical proofs in the manuscript, not independently audited declarations.
+- Independent mathematical review and bibliographic priority search.
+- Keep Paper I, Edmonds main branch and historical Palomar records unchanged.
