@@ -65,7 +65,7 @@ theorem triangle_binary_witness (a b c : V) (hab : G.Adj a b)
   have hac1 : A a c = 1 := by simp [A,u,hca.symm.ne]
   have hmass : 2 ≤ ∑ j, A a j ^ 2 := by
     calc
-      2 = ∑ j ∈ ({b,c}:Finset V), A a j ^ 2 := by simp [hbc.ne,hab1,hac1]
+      2 = ∑ j ∈ ({b,c}:Finset V), A a j ^ 2 := by norm_num [hbc.ne,hab1,hac1]
       _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
         (fun j _ _ => sq_nonneg (A a j))
   refine ⟨edgeSquare G A hA,⟨A,hA,hp,hs,rfl⟩,?_,?_⟩
